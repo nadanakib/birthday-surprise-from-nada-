@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HAPPY BIRTHDAAAYYY</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:linear-gradient(180deg,#b7e9ff,#0d2f6d);
+
+overflow-x:hidden;
+
+overflow-y:auto;
+
+color:white;
+
+}
+
+/* Floating Emojis */
+
+.floating{
+
+position:fixed;
+
+top:-60px;
+
+pointer-events:none;
+
+animation:fall linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-60px) rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/* Hero */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+.card{
+
+width:90%;
+
+max-width:700px;
+
+padding:45px;
+
+border-radius:30px;
+
+text-align:center;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 0 40px rgba(255,255,255,.25);
+
+animation:fade 1.5s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+h1{
+
+font-size:58px;
+
+margin-bottom:20px;
+
+text-shadow:0 0 20px white;
+
+}
+
+h2{
+
+font-size:34px;
+
+margin-bottom:20px;
+
+}
+
+p{
+
+font-size:22px;
+
+line-height:1.8;
+
+}
+
+button{
+
+margin-top:35px;
+
+padding:16px 40px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:40px;
+
+background:white;
+
+color:#0d2f6d;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+.hidden{
+
+display:none !important;
+
+}
+
+/* Gift Section */
+
+.section{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+padding:30px;
+
+}
+
+.gift{
+
+font-size:170px;
+
+cursor:pointer;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+.bigHeart{
+
+font-size:180px;
+
+cursor:pointer;
+
+animation:beat 1s infinite;
+
+}
+
+@keyframes beat{
+
+0%{transform:scale(1);}
+
+50%{transform:scale(1.15);}
+
+100%{transform:scale(1);}
+
+}
+
+.box{
+
+background:white;
+
+color:#0d2f6d;
+
+padding:40px;
+
+border-radius:25px;
+
+width:90%;
+
+max-width:700px;
+
+text-align:center;
+
+}
+
+.message{
+
+background:rgba(255,255,255,.15);
+
+padding:45px;
+
+border-radius:30px;
+
+backdrop-filter:blur(12px);
+
+width:90%;
+
+max-width:750px;
+
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div class="card">
+
+<h1>HAPPY BIRTHDAAAYYY</h1>
+
+<h2>for suduuu 💗</h2>
+
+<p>
+
+From nada
+
+<br><br>
+
+17th July
+
+<br><br>
+
+20
+
+</p>
+
+<button onclick="openGift()">
+
+Open My Heart 💗
+
+</button>
+
+</div>
+
+</section>
+
+<!-- GIFT -->
+
+<section
+
+id="giftSection"
+
+class="section hidden">
+
+<div
+
+class="gift"
+
+onclick="showHeart()">
+
+🎁
+
+</div>
+
+<br>
+
+<h2>
+
+Tap the mystery box 💗
+
+</h2>
+
+</section>
+
+<!-- BLUE HEART -->
+
+<section
+
+id="heartSection"
+
+class="section hidden">
+
+<h2>
+
+Touch my heart 💙
+
+</h2>
+
+<br>
+
+<div
+
+class="bigHeart"
+
+onclick="showScratch()">
+
+💙
+
+</div>
+
+</section>
+
+<!-- SCRATCH CARD -->
+
+<section
+
+id="scratchSection"
+
+class="section hidden">
+
+<div class="box">
+
+<h2>
+
+Scratch Card 🎫
+
+</h2>
+
+<br>
+
+<button onclick="revealMessage()">
+
+Scratch Here 💗
+
+</button>
+
+<div
+
+id="scratchMessage"
+
+class="hidden"
+
+style="margin-top:40px;font-size:28px;line-height:2;">
+
+<b>
+
+sudu why do you hate me so much
+
+</b>
+
+<br><br><br>
+
+<b>
+
+aww cute smile
+
+</b>
+
+<br><br><br>
+
+<button onclick="showFinal()">
+
+Continue 💗
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section
+
+id="finalSection"
+
+class="section hidden">
+
+<div class="message">
+
+<h1>
+
+HAPPY BIRTHDAAAYYY
+
+</h1>
+
+<br>
+
+<p>
+
+Happy Birthday suduu.
+
+Hope this day and the coming year brings you lots and lots of blessings and success inshallah.
+
+I love you so much.
+
+Mwwaahh 💗💋
+
+</p>
+
+<br><br>
+
+<h2>
+
+From nada 💗
+
+</h2>
+
+</div>
+
+</section>
+
+<script>
+
+// Floating 💗 and 💋
+
+const emojis = ["💗","💋"];
+
+function createEmoji(){
+
+const emoji=document.createElement("div");
+
+emoji.className="floating";
+
+emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+emoji.style.left=Math.random()*100+"vw";
+
+emoji.style.fontSize=(22+Math.random()*18)+"px";
+
+emoji.style.animationDuration=(5+Math.random()*4)+"s";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{
+
+emoji.remove();
+
+},9000);
+
+}
+
+setInterval(createEmoji,350);
+
+
+// Open Gift
+
+function openGift(){
+
+document.getElementById("home").classList.add("hidden");
+
+document.getElementById("giftSection").classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+// Show Blue Heart
+
+function showHeart(){
+
+document.getElementById("giftSection").classList.add("hidden");
+
+document.getElementById("heartSection").classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+// Show Scratch Card
+
+function showScratch(){
+
+document.getElementById("heartSection").classList.add("hidden");
+
+document.getElementById("scratchSection").classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+// Reveal Message
+
+function revealMessage(){
+
+document.getElementById("scratchMessage").classList.remove("hidden");
+
+}
+
+
+// Final Page
+
+function showFinal(){
+
+document.getElementById("scratchSection").classList.add("hidden");
+
+document.getElementById("finalSection").classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+celebrate();
+
+}
+
+
+// Falling Celebration
+
+function celebrate(){
+
+for(let i=0;i<80;i++){
+
+let e=document.createElement("div");
+
+e.className="floating";
+
+e.innerHTML=Math.random()>0.5?"💗":"💋";
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.fontSize=(25+Math.random()*25)+"px";
+
+e.style.animationDuration=(3+Math.random()*2)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+
+e.remove();
+
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
